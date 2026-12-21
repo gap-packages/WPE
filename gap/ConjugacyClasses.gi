@@ -164,7 +164,7 @@ function(W, H, RK, RH, hElm)
         # Compute representatives of orbits for these partitions
         delta := Cartesian(omega);
     else
-        # Initilise Data
+        # Initialise Data
         Ch := Centraliser(H, hElm);
         translations := EmptyPlist(l);
         gensD := EmptyPlist(l);
@@ -208,7 +208,7 @@ function(W, H, RK, RH, hElm)
         iter := IteratorOfCartesianProduct(omega);
         delta := [];
         for part in iter do
-            # Let representatives act on the standard partitition
+            # Let representatives act on the standard partition
             point := EmptyPlist(l);
             for i in [1 .. l] do
                 point[i] := EmptyPlist(Length(h[i]));

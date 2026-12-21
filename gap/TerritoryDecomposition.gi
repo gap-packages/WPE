@@ -44,7 +44,7 @@ end);
 BindGlobal( "WPE_PartitionDataOfWreathCycleDecompositionByLoad",
 function(W, w, conjToSparse)
     local grps, K, wDecomp, l, wDecompTopType, wSortByTopType, wDecompYade, partition, wBlockConjugator, blockTopStart, blockTopEnd, pos, blockTopLength, wBlockTopPartitionData, wBlockTopPartition, wBlockTopMapping, wBlockTopConjugator, wSortByLoad;
-    # Initilize Wreath Product Info
+    # Initialize Wreath Product Info
     # Let m be the degree of the Top Group
     grps := ComponentsOfWreathProduct(W);
     K := grps[1];

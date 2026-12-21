@@ -205,7 +205,7 @@ function(W, v)
             for gen in CKgens[i] do
                 c[i, j] := gen;
                 a := WPE_Centraliser_Image(c, c0, t, h, gamma, GammaMinusTerr, terrDecomp, f, x, xInv, m);
-                # Conjugate a with with conjToSparseInv[i, j]
+                # Conjugate a with conjToSparseInv[i, j]
                 for k in terrDecomp[i,j] do
                     a[k] := WPE_BaseComponent(conjToSparse[i,j], k) * a[k] * WPE_BaseComponent(conjToSparseInv[i,j], k);
                 od;
