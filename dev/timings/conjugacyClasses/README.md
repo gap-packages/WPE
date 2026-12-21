@@ -3,7 +3,7 @@ The files in this directory are used to compute timings for computing the conjug
 
 # Main Files
 - `parameters.py` : stores global variables, in particular the considered wreath products
-- `startTimings.py` : generates timings **with and without** package for each wreath product and in a new GAP session
+- `startTimings.py` : generates timings **with and without** package for each wreath product in a new GAP session
 
 # Other Files
 - `genTimingWithPackage.g` : generates timings **with** package for a single wreath product
@@ -15,7 +15,7 @@ The files in this directory are used to compute timings for computing the conjug
 - `out_timings.csv` : file with timings **with and without** package for each wreath product
 
 # Running Timings
-In order to generate the output with timings, one needs to execute `python startTimings.sh [GAP]` from this directory, where `[GAP]` should be the path to a GAP installation.
+In order to generate the output with timings, one needs to execute `python startTimings.py [GAP]` from this directory, where `[GAP]` should be the path to a GAP installation.
 
 ## Dependencies
 - python3
