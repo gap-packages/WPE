@@ -21,10 +21,17 @@ Persons := [
     #WWWHome := TODO,
     Email := "friedrich.rober@rwth-aachen.de",
     IsAuthor := true,
-    IsMaintainer := true,
+    IsMaintainer := false,
     #PostalAddress := TODO,
     #Place := TODO,
     #Institution := TODO,
+  ),
+  rec(
+    LastName := "GAP Team",
+    FirstNames := "The",
+    IsAuthor := false,
+    IsMaintainer := true,
+    Email := "support@gap-system.org",
   ),
 ],
 
