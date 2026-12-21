@@ -140,7 +140,13 @@ and the yade evaluated at <M>j = 4</M> is given by
 </Display><P/>
 
 Up to conjugacy, the yade is independent of the chosen evaluation point <M>i</M>.
-Moreover, wreath cycles are conjugate over <M>G</M> if and only if the top components are conjugate over <M>H</M> and the yades are conjugate over <M>K</M>. More specifically, we can conjugate a wreath cycle <M>g</M> to a sparse wreath cycle <M>h</M> such that the <M>i</M>-th base component of <M>h</M> is the yade of <M>g</M> in <M>i</M>. This leads to the following result. <P/>
+Moreover, two wreath cycles <M>g = (f, \pi)</M> and <M>g' = (f', \pi')</M> are conjugate over <M>G</M>
+if and only if their yades are conjugate over <M>K</M>
+and some <M>\tau \in H</M> satisfies <M>\pi^\tau = \pi'</M> and <M>\textrm{terr}(g)^\tau = \textrm{terr}(g')</M>.
+If <M>\pi \neq 1</M>, then <M>\textrm{terr}(g) = \textrm{supp}(\pi)</M>,
+so the condition on <M>\tau</M> reduces to <M>\pi</M> and <M>\pi'</M> being conjugate over <M>H</M>.
+If <M>\pi = 1</M>, it requires the territory points of <M>g</M> and <M>g'</M> to lie in the same orbit of <M>H</M>.
+More specifically, we can conjugate a wreath cycle <M>g</M> to a sparse wreath cycle <M>h</M> such that the <M>i</M>-th base component of <M>h</M> is the yade of <M>g</M> in <M>i</M>. This leads to the following result. <P/>
 
 <M>\bf{Theorem:}</M> Every element <M>g \in P</M> can be conjugated by some <M>c \in K^m \times \langle 1_H \rangle \leq P</M> to an element <M>h = g^c \in P</M>
 such that the wreath cycle decomposition of <M>h</M>
