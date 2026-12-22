@@ -8,7 +8,7 @@ This chapter is a collection of tutorials that show how to work with wreath prod
 <Heading>Creating Wreath Product Elements</Heading>
 
 In this section we present an example session which demonstrates
-how we can create wreath products elements by specifying its components. <P/>
+how we can create wreath product elements by specifying their components. <P/>
 
 In the following we will work with the wreath product <M>G = \textrm{Alt}(5) \wr \textrm{Sym}(4)</M>. <P/>
 <Example><![CDATA[
@@ -69,7 +69,7 @@ If the wreath product element is "sparse",
 i.e. has only a few non-trivial components,
 it might be easier to create it by embedding its non-trivial components
 into <M>G</M> directly and multiplying them.
-Note however, that <C>WreathProductElementList</C> might be faster as it avoids group multiplications. <P/>
+Note, however, that <C>WreathProductElementList</C> might be faster as it avoids group multiplications. <P/>
 <Example><![CDATA[
 gap> h := (1,2,3) ^ Embedding(G,2)
 >       * (1,5,2,4,3) ^ Embedding(G,4)
@@ -86,11 +86,11 @@ true
 <Section Label="Tutorial Display Wreath Product Elements">
 <Heading>Displaying Wreath Product Elements</Heading>
 In this section we present an example session which demonstrates
-how we can display wreath product elements in an intuitive way.
+how we can display wreath product elements in an intuitive way. <P/>
 
 Wreath product elements are viewed, printed and displayed (see
-section <Ref BookName="Reference" Sect="View and Print"/> for the distinctions between these
-operations) as generic wreath product elements (see section <Ref Sect="Wreath Product"/>). <P/>
+Section <Ref BookName="Reference" Sect="View and Print"/> for the distinctions between these
+operations) as generic wreath product elements (see Section <Ref Sect="Wreath Product"/>). <P/>
 
 Suppose we are given some element <M>g</M> in the wreath product
 <M>G = \textrm{Alt}(5) \wr \textrm{Sym}(4)</M>,
@@ -136,7 +136,7 @@ gap> Display(w);
 There are many display options available for adjusting the display behaviour
 for wreath product elements to your liking (see <Ref Label="Display Functions"/>).
 For example, we might want to display the element vertically.
-We can do this for a single call to the `Display` command without
+We can do this for a single call to the <C>Display</C> command without
 changing the global display options like this: <P/>
 <Example><![CDATA[
 gap> Display(w, rec(horizontal := false));
@@ -171,7 +171,7 @@ gap> Display(w);
 
 But sometimes, it is sufficient to just look at some components
 of a wreath product element. We can directly use the list representation
-to access the components on a low-level or we can use high-level
+to access the components at a low level, or we can use high-level
 functions on wreath product elements instead.
 <Example><![CDATA[
 gap> a := BaseComponentOfWreathProductElement(w, 3);
@@ -194,7 +194,7 @@ As noted in the introduction,
 no additional setup is required
 if one wants to benefit from the optimizations for computations in wreath products.
 We simply create the wreath products via the native &GAP; command <Ref BookName="Reference" Oper="WreathProduct"/>,
-and the generic representation is used under the hood whenever appropiate. <P/>
+and the generic representation is used under the hood whenever appropriate. <P/>
 
 We include in the following sections examples for each computational problem listed in <Ref Sect="Intro Computations"/>.
 For all such examples we fix the following wreath product.
@@ -212,7 +212,7 @@ gap> iso := IsomorphismWreathProduct(P);;
 ]]></Example>
 
 Moreover, we fix the following elements of the parent wreath product <M>P</M>.
-We choose them in such a way, that they do not lie in the smaller wreath product <M>G</M> for demonstration purposes only.
+We choose them in such a way that they do not lie in the smaller wreath product <M>G</M> for demonstration purposes only.
 <Example><![CDATA[
 gap> x := (1,23,12,6,4,24,13,9,5,21,15,10,2,25,14,7)(3,22,11,8)(16,30,20,28)(17,27,19,26)(18,29);;
 gap> y := (1,12,26,8,3,14,28,7,2,13,27,10,5,11,30,6)(4,15,29,9)(16,23,20,22)(17,24,19,21)(18,25);;
@@ -239,12 +239,12 @@ and if it does, explicitly compute such a conjugating element <M>c</M>. <P/>
 
 We continue the &GAP; session from Section <Ref Sect="Tutorial Efficient Computing"/>. <P/>
 
-To check in &GAP; whether two elements are conjugate in a group we use native &GAP; command <Ref BookName="Reference" Func="RepresentativeAction"/>.
+To check in &GAP; whether two elements are conjugate in a group we use the native &GAP; command <Ref BookName="Reference" Func="RepresentativeAction"/>.
 <Example><![CDATA[
 gap> RepresentativeAction(G, x, y);
 fail
 ]]></Example>
-The output <C>fail</C> indicates, that <M>x</M> and <M>y</M> are not conjugate over <M>G</M>.
+The output <C>fail</C> indicates that <M>x</M> and <M>y</M> are not conjugate over <M>G</M>.
 But are <M>x</M> and <M>y</M> conjugate in the parent wreath product?
 <Example><![CDATA[
 gap> c := RepresentativeAction(P, x, y);
@@ -255,7 +255,7 @@ gap> Display(c^iso);
 gap> x ^ c = y;
 true
 ]]></Example>
-We see, that indeed these elements are conjugate over the larger wreath product <M>P</M> by the conjugating element <M>c \in P</M>.
+We see that indeed these elements are conjugate over the larger wreath product <M>P</M> by the conjugating element <M>c \in P</M>.
 </Section>
 
 <Section>
@@ -268,14 +268,14 @@ are the conjugacy classes of <M>G</M>. <P/>
 We continue the &GAP; session from Section <Ref Sect="Tutorial Efficient Computing"/>.
 In particular recall the definition of the isomorphism <C>iso</C>.<P/>
 
-To compute in &GAP; the conjugacy classes of elements of a group we use  <Ref BookName="Reference" Attr="ConjugacyClasses"/>.
+To compute in &GAP; the conjugacy classes of elements of a group we use <Ref BookName="Reference" Attr="ConjugacyClasses"/>.
 <Example><![CDATA[
 gap> CC := ConjugacyClasses(G);;
 gap> Length(CC);
 1960
 ]]></Example>
 
-We see that there are <M>1\,960</M> many conjugacy classes of elements of <M>G</M>.
+We see that there are <M>1\,960</M> conjugacy classes of elements of <M>G</M>.
 Let us look at a single conjugacy class.
 <Example><![CDATA[
 gap> A := CC[1617];
@@ -309,7 +309,7 @@ e.g. all cycles in the wreath cycle decomposition of <M>a</M> are sparse (see <R
 Compute the centralizer of <M>x</M> in <M>G</M>,
 i.e. compute a generating set of <M>C_G(x)</M>. <P/>
 
-We continue the &GAP; session from <Ref Sect="Tutorial Efficient Computing"/>.
+We continue the &GAP; session from Section <Ref Sect="Tutorial Efficient Computing"/>.
 In particular recall the definition of the isomorphism <C>iso</C>.<P/>
 
 To compute in &GAP; the centralizer of an element in a group we use <Ref BookName="Reference" Oper="Centralizer"/>.
@@ -350,9 +350,9 @@ gap> for g in GeneratorsOfGroup(C) do
 <Section>
 <Heading>Cycle Index Polynomial</Heading>
 
-Compute the cycle index polynomial of <M>G</M> either for the imprimitive action or the product action.
+Compute the cycle index polynomial of <M>G</M> either for the imprimitive action or the product action. <P/>
 
-We do not continue the &GAP; session from <Ref Sect="Tutorial Efficient Computing"/> since the wreath product is too large
+We do not continue the &GAP; session from Section <Ref Sect="Tutorial Efficient Computing"/> since the wreath product is too large
 to make sense of the cycle index polynomial just by looking at it. Instead we use the following wreath product.
 
 <Example><![CDATA[
@@ -366,7 +366,7 @@ gap> Order(G_impr);
 72
 ]]></Example>
 
-To compute in &GAP; the cycle index of a a group we use <Ref BookName="Reference" Oper="CycleIndex"/>.
+To compute in &GAP; the cycle index of a group we use <Ref BookName="Reference" Oper="CycleIndex"/>.
 Note that by default, the wreath product is given in imprimitive action.
 <Example><![CDATA[
 gap> c_impr := CycleIndex(G_impr);
@@ -385,18 +385,18 @@ gap> Display(ExtRepPolynomialRatFun(c_impr));
   [ 1, 4, 2, 1 ], 1/12, [ 1, 6 ], 1/72 ]
 ]]></Example>
 
-The way how to read this representation is roughly the following.
+The way to read this representation is roughly the following.
 The list consists of alternating entries,
 the first one encoding the monomial and the second one the corresponding coefficient,
 for example consider <C>[ 1, 4, 2, 1 ], 1/12</C>.
 The coefficient is <C>1/12</C> and the monomial is encoded by <C>[ 1, 4, 2, 1 ]</C>.
 The encoding of the monomial again consists of alternating entries,
-the first one encoding the indeterminant and the second one its exponent.
+the first one encoding the indeterminate and the second one its exponent.
 For example <C>[ 1, 4, 2, 1 ]</C> translates to <C>x_1^4 * x_2^1</C>.
 For more details, see <Ref BookName="Reference" Sect="The Defining Attributes of Rational Functions"/>. <P/>
 
 If we want to consider the wreath product given in product action,
-we need to use the command <Ref BookName="Reference" Oper="WreathProductProductAction"/>
+we need to use the command <Ref BookName="Reference" Oper="WreathProductProductAction"/>.
 <Example><![CDATA[
 gap> G_prod := WreathProductProductAction(K, H);;
 gap> NrMovedPoints(G_prod);

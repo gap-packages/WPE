@@ -66,7 +66,7 @@ and modifies the display output for the execution of a single instance of the co
 For modifying the display output globally for all subsequent executions of <C>Display</C> see <Ref Func="SetDisplayOptionsForWreathProductElements"/>. <P/>
 
 The following components of <A>optrec</A> are supported.
-Note, that in the following <E>labels</E> refer to the the printing output <Q><M>1, /ldots, m</M></Q> and <Q>top</Q> as seen in the tutorials.
+Note that in the following <E>labels</E> refer to the printing output <Q><M>1, \ldots, m</M></Q> and <Q>top</Q> as seen in the tutorials.
 
 <List>
 <Mark><C>horizontal</C></Mark>
@@ -87,7 +87,7 @@ Note, that in the following <E>labels</E> refer to the the printing output <Q><M
 </Item>
 <Mark><C>labelColor</C></Mark>
 <Item>
-<K>"default"</K> for labels in the default GAP output color. <E>DEFAULT</E> <P/>
+<K>"default"</K> for labels in the default &GAP; output color. <E>DEFAULT</E> <P/>
 <K>"red"</K> for labels in red color. <P/>
 <K>"blue"</K> for labels in blue color. <P/>
 </Item>

@@ -32,7 +32,7 @@ DeclareAttribute( "Territory", IsWreathProductElement );
 
 ## <#GAPDoc Label="IsWreathCycle">
 ## <ManSection>
-## <Attr Name="IsWreathCycle" Arg="x"/>
+## <Prop Name="IsWreathCycle" Arg="x"/>
 ## <Description>
 ##   returns true or false. Tests whether <A>x</A> is a wreath cycle.
 ##   The argument <A>x</A> must be a wreath product element
@@ -44,7 +44,7 @@ DeclareProperty( "IsWreathCycle", IsWreathProductElement );
 
 ## <#GAPDoc Label="IsSparseWreathCycle">
 ## <ManSection>
-## <Attr Name="IsSparseWreathCycle" Arg="x"/>
+## <Prop Name="IsSparseWreathCycle" Arg="x"/>
 ## <Description>
 ##   returns true or false. Tests whether <A>x</A> is a sparse wreath cycle.
 ##   The argument <A>x</A> must be a wreath product element
@@ -81,7 +81,7 @@ DeclareAttribute( "ConjugatorWreathCycleToSparse", IsWreathProductElement );
 ##   The argument <A>x</A> must be a wreath cycle
 ##   and the optional argument <A>i</A> must be an integer
 ##   from the territory of <A>x</A>
-##   (see&nbsp;<Ref Sect="Sparse Wreath Cycle"/>)
+##   (see&nbsp;<Ref Sect="Sparse Wreath Cycle"/>).
 ## </Description>
 ## </ManSection>
 ## <#/GAPDoc>
@@ -108,7 +108,7 @@ DeclareGlobalFunction( "DisplayOptionsForWreathProductElements" );
 ## <Func Name="SetDisplayOptionsForWreathProductElements" Arg="optrec"/>
 ## <Description>
 ##   sets the current global display options for wreath product elements. <P/>
-##   The argument <A>optrec</A> must be a record with components that are valid display options. (see <Ref Label="Display Functions"/>)
+##   The argument <A>optrec</A> must be a record with components that are valid display options (see <Ref Label="Display Functions"/>).
 ##   The components for the current global display options are set to the values specified by the components in <A>optrec</A>.
 ## </Description>
 ## </ManSection>
@@ -135,7 +135,7 @@ DeclareGlobalFunction( "ResetDisplayOptionsForWreathProductElements" );
 ## <ManSection>
 ## <Func Name="ComponentsOfWreathProduct" Arg="W"/>
 ## <Description>
-##   returns a list of two groups [K, H], where <A>W = K wr H</A>.
+##   returns a list of two groups [K, H], where <M>W = K \wr H</M>.
 ##   The argument <A>W</A> must be a wreath product
 ##   (see&nbsp;<Ref Sect="Wreath Product"/>).
 ## </Description>
@@ -193,7 +193,7 @@ DeclareOperation( "WPE_BaseComponent", [IsWreathProductElement] );
 ## <ManSection>
 ## <Func Name="BaseGroupOfWreathProduct" Arg="W, [i]"/>
 ## <Description>
-##   returns a group, namely the base group <M>K^m \times \langle 1_H</M> of the wreath product <M>W = K \wr H</M>.
+##   returns a group, namely the base group <M>K^m \times \langle 1_H \rangle</M> of the wreath product <M>W = K \wr H</M>.
 ##   If the optional argument <A>i</A> is provided,
 ##   the function returns the <A>i</A>-th factor of the base group of <A>W</A>
 ##   (see&nbsp;<Ref Sect="Wreath Product"/>).
@@ -224,11 +224,11 @@ DeclareOperation( "WPE_BaseGroup", [HasWreathProductInfo] );
 ## gap> W := Image(iso);
 ## <group of size 311040000 with 4 generators>
 ## ]]></Example>
-##   For an overview on wreath product representations in &GAP; see <Ref Sect="Wreath Product Representations"/>. <P/>
+##   For an overview of wreath product representations in &GAP; see <Ref Sect="Wreath Product Representations"/>. <P/>
 ##   In the background, it uses the low-level functions
 ##   <C>ListWreathProductElement</C> and <C>WreathProductElementList</C>
 ##   and wraps the <C>IsList</C> representations into <C>IsWreathProductElement</C> representations. <P/>
-##   For performant code, we recommend to use these low-level functions instead of <C>IsomorphismWreathProduct</C>.
+##   For performant code, we recommend using these low-level functions instead of <C>IsomorphismWreathProduct</C>.
 ##   All functions for <C>IsWreathProductElement</C> also work on <C>IsList</C> objects that represent a wreath product element.
 ##   However, it is not checked that the <C>IsList</C> object actually represents a wreath product element.
 ## </Description>

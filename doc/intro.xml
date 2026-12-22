@@ -8,7 +8,7 @@ This chapter serves as an introduction and showcases some highlights of the pack
 
 The package &WPE;
 <Alt Only="HTML"><![CDATA[
-(<b><u>W</u></b>reath <b><u>P</b></u>roduct <b><u>E</b></u>lements)
+(<b><u>W</u></b>reath <b><u>P</u></b>roduct <b><u>E</u></b>lements)
 ]]>
 </Alt><Alt Not="HTML">
 (<E>W</E>reath <E>P</E>roduct <E>E</E>lements).
@@ -29,21 +29,21 @@ in wreath products of groups.
 It allows access to a representation of wreath products,
 which we refer to as the <E>generic representation</E>,
 that is more intuitive to the User when working with wreath products of groups.
-Access is as straight-forward as using the provided command <C>IsomorphismWreathProduct</C>
+Access is as straightforward as using the provided command <C>IsomorphismWreathProduct</C>
 on a wreath product created by the native &GAP; command <C>WreathProduct</C>,
 see <Ref Sect="Intro Representation"/> for an example. <P/>
 
 Additionally, this representation may have computational benefits over other representations.
-Note, that just by loading the package &WPE; and without any additional setup,
+Note that just by loading the package &WPE; and without any additional setup,
 all optimizations are applied to computations
 in wreath products created by the native &GAP; command <C>WreathProduct</C>,
-by exploiting the generic representation under the hood when appropiate.
+by exploiting the generic representation under the hood when appropriate.
 See <Ref Sect="Intro Computations"/> for a highlight showcase of such computational problems. <P/>
 
 In particular, this package provides efficient methods for
 finding
 <Alt Only="HTML"><![CDATA[
-<b>conjugating elements</b>, <b>conjugacy classes</b>, and <b>centralizers</b>
+<b>conjugating elements</b>, <b>conjugacy classes</b>, and <b>centralisers</b>
 ]]>
 </Alt><Alt Not="HTML">
 <E>conjugating elements</E>, <E>conjugacy classes</E>, and <E>centralisers</E> 
@@ -53,7 +53,7 @@ The implementations are based on an accompanying publication <Cite Key="WPE"/>,
 that generalizes results from <Cite Key="Specht"/> and <Cite Key="Ore"/> on monomial groups,
 wreath products whose top group is the full symmetric group. <P/>
 
-For example, the computation of all <M>886\,640</M> conjugacy classses of elements of the wreath product <M>W = \textrm{M}_{22} \wr \textrm{A}_9</M>
+For example, the computation of all <M>886\,640</M> conjugacy classes of elements of the wreath product <M>W = \textrm{M}_{22} \wr \textrm{A}_9</M>
 takes about 12 seconds with &WPE;. With native &GAP; this computation is not feasible. <P/>
 <Example><![CDATA[
 gap> LoadPackage("WPE");;
@@ -120,7 +120,7 @@ true
 ]]></Example>
 
 Elements of <M>W</M> however are represented as generic wreath product elements (see <Ref Sect="Wreath Product"/>).
-This allows us to read off the base and top component of the element easily
+This allows us to read off the base and top components of the element easily
 by either printing or displaying the element.
 Otherwise, by default the element is viewed in compressed form (see <Ref Sect="Display Functions"/>).
 This printing behaviour is similar to the behaviour of matrices in &GAP;. <P/>
@@ -209,7 +209,7 @@ As noted in the introduction,
 no additional setup is required
 if one wants to benefit from the optimizations for computations in wreath products.
 We simply create the wreath products via the native &GAP; command <Ref BookName="Reference" Oper="WreathProduct"/>,
-and the generic representation provided by &WPE; is used under the hood whenever appropiate. <P/>
+and the generic representation provided by &WPE; is used under the hood whenever appropriate. <P/>
 
 We only give a summary of some computational problems that now become approachable on the computer,
 and include examples for such computations in Chapter <Ref Chap="Tutorial"/>

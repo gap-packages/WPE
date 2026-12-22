@@ -8,7 +8,7 @@
 # yBlockPartition         : list of length nrBlocks, integers
 # yBlockRepresentativePos : list of length nrBlocks, integers
 #
-# This functions return either fail or rec(blockPerm, blockConjugator) such that
+# This function returns either fail or rec(blockPerm, blockConjugator) such that
 # xB[j] and yB[j ^ blockPerm] have equal yade class
 # and R(xB[j]) ^ blockConjugator[j] = R(yB[j ^ blockPerm])
 BindGlobal( "WPE_RepresentativeAction_BlockMapping",
@@ -61,13 +61,13 @@ end);
 # blockLength            : maps j-th block B_j to length |B_j|
 # blockRepresentativePos : maps j-th block B_j to position of representative r = R(B_j) in decompYade
 # blockConjugator        : maps i-th wreath cycle w_i to conjugator c_i
-#                          from Yade(r) to Yade(w_i) where r ist the representative r = R(B(w_i))
+#                          from Yade(r) to Yade(w_i) where r is the representative r = R(B(w_i))
 #
 # This function partitions wreath cycles by yade class.
-# We say that two wreath cycles w, v are in the same yade class,
+# We say that two wreath cycles w, v are in the same yade class
 # if the yade elements are conjugate in K.
 # For each block B_j we mark the first element as the unique representative r = R(B_j)
-# and for each element $w_i$ in the block we store an element c_i of K, that maps Yade(r) to Yade(w_i).
+# and for each element $w_i$ in the block we store an element c_i of K that maps Yade(r) to Yade(w_i).
 BindGlobal( "WPE_RepresentativeAction_PartitionBlockTopByYadeClass",
 function(K, decompYade, blockStart, blockMapping, blockPartition, blockRepresentativePos, blockConjugator)
     local i, j, wYade, rPos, rYade, c;
@@ -140,7 +140,7 @@ function(K, x, y)
     # such that R(xB(top)_j) ^ (c_j) = R(yB(top)_j).
     partitionConjugator := [];
     # This stores for each element w_i of a block $R(xB(top)_j)$ an element c_i in K,
-    # such that $R(xB(top)_j) ^ (c_i) = Yade(w_i).
+    # such that $R(xB(top)_j) ^ (c_i) = Yade(w_i)$.
     xBlockConjugator := ListWithIdenticalEntries(decompLength, One(K));
     yBlockConjugator := ListWithIdenticalEntries(decompLength, One(K));
     blockTopStart := 1;
@@ -173,7 +173,7 @@ function(K, x, y)
         WPE_RepresentativeAction_PartitionBlockTopByYadeClass(
             K, yDecompYade, blockTopStart,
             yBlockTopMapping, yBlockTopPartition, yBlockTopRepresentativePos, yBlockTopConjugator);
-        # Do xBlockTop and yBlockTop have same amount of blocks?
+        # Do xBlockTop and yBlockTop have the same number of blocks?
         nrBlocks := Length(xBlockTopPartition);
         if nrBlocks <> Length(yBlockTopPartition) then
             return fail;
@@ -308,7 +308,7 @@ function(W, x, y)
     local
         degI, grps, K, H, partitionData, xDecomp, yDecomp, partition, partitionConjugator, xBlockConjugator, yBlockConjugator,
         topConditionsData, sourcePartitionInvariant, imagePartitionInvariant, cTop, cBase;
-    # initilize wreath product info
+    # initialize wreath product info
     degI := WPE_TopDegree(W);
     grps := ComponentsOfWreathProduct(W);
     K := grps[1];

@@ -8,13 +8,13 @@ The files in this directory are used to compute timings for computing the centra
 
 # Other Files
 - `genRandomElements.g` : generates `NrRandomElements` many random elements for a single wreath product
-- `genTimingWithPackage.g` : generates timings **with** package for a single wreath product and a single random elements
-- `genTimingWithoutPackage.g` : generates timings **without** package for a single wreath product and a single random elements
+- `genTimingWithPackage.g` : generates timings **with** package for a single wreath product and a single random element
+- `genTimingWithoutPackage.g` : generates timings **without** package for a single wreath product and a single random element
 
 # Output
 - `out_randomElements/` : dir with random elements for each wreath product
-- `out_timingsWithPackage/` : dir with timings **with** package for each wreath product and each pair of random elements
-- `out_timingsWithoutPackage/` : dir with timings **without** package for each wreath product and each pair of random elements
+- `out_timingsWithPackage/` : dir with timings **with** package for each wreath product and each random element
+- `out_timingsWithoutPackage/` : dir with timings **without** package for each wreath product and each random element
 - `out_timings.csv` : file with average timings **with and without** package for each wreath product
 
 # Generating Random Elements

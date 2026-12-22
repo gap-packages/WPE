@@ -22,8 +22,8 @@
 #
 #############################################################################
 
-# helper function to tranform a list of the form [x_1,y_1,x_2,y_2,...,x_n,y_n]
-# of length 2n in to the list [[x_1,y_1], [x_2,y_2],...,[x_n,y_n]]
+# helper function to transform a list of the form [x_1,y_1,x_2,y_2,...,x_n,y_n]
+# of length 2n into the list [[x_1,y_1], [x_2,y_2],...,[x_n,y_n]]
 BindGlobal("WPE_ExtPoly_TransformList",
 function(list)
     return List(
@@ -173,7 +173,7 @@ end);
 # [HH68] Lemma 2.4
 # rho = (beta, e, ..., e; sigma_i) wreath cycle:
 # - beta has cycle structure k = (k_1, ..., k_m)
-# - sigma_i is a i-cycle
+# - sigma_i is an i-cycle
 # Returns #d-cycles in rho
 BindGlobal("WPE_CycleIndexPA_SparseWreathCycle",
 function(d, i, k)
@@ -247,7 +247,7 @@ function(B, n)
                 k[mon_k[y]] := mon_k[y + 1];
             od;
 
-            # Interation over D
+            # Iteration over D
             mono := One(R);
             for d in [1 .. m ^ n] do
                 mono := mono * Indeterminate(Rationals, d) ^ WPE_CycleIndexPA_SparseWreathCycle(d, i, k);
@@ -312,7 +312,7 @@ function(B, H)
                 k[mon_k[y]] := mon_k[y + 1];
             od;
 
-            # Interation over D
+            # Iteration over D
             mono := One(R);
             for d in [1 .. m ^ n] do
                 mono := mono * Indeterminate(Rationals, d) ^ WPE_CycleIndexPA_SparseWreathCycle(d, i, k);
