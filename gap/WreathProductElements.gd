@@ -174,9 +174,12 @@ DeclareOperation( "WPE_TopDegree", [IsWreathProductElement] );
 ## <ManSection>
 ## <Func Name="BaseComponentOfWreathProductElement" Arg="x, [i]"/>
 ## <Description>
-##   returns a group element, namely the base component of <A>x</A>.
+##   returns the base component of <A>x</A>
+##   as the list <M>[g_1, \ldots, g_m]</M> of group elements,
+##   where <M>x = (g_1, \ldots, g_m; \pi)</M>.
 ##   If the optional argument <A>i</A> is provided,
-##   the function returns the <A>i</A>-th base component of <A>x</A>.
+##   the function returns the group element <M>g_i</M>,
+##   namely the <A>i</A>-th base component of <A>x</A>.
 ##   The argument <A>x</A> must be a wreath product element
 ##   and the optional argument <A>i</A> must be an integer
 ##   (see&nbsp;<Ref Sect="Wreath Product"/>).

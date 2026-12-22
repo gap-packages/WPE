@@ -21,17 +21,20 @@ that is <M>P = K \wr \textrm{Sym}(m) \geq G</M>. <P/>
 Formally we can write an element of <M>G</M> as a tuple <M>g = (f, \pi) \in G</M>,
 where <M>f \in K^m </M> is a function <M>f : \{1, \ldots, m\} \rightarrow K </M>
 and <M>\pi \in H \leq \textrm{Sym}(m)</M> is a permutation on <M>m</M> points.
-We call <M>f</M> the <E>base component</E> and <M>\pi</M> the <E>top component</E> of <M>g</M>. <P/>
+The subgroup <M>B = K^m \times \langle 1_H \rangle \leq G</M> is called the <E>base group</E> of <M>G</M>
+and the subgroup <M>T = \langle 1_K \rangle^m \times H \leq G</M> is called the <E>top group</E> of <M>G</M>.
+Every element <M>g = (f, \pi)</M> factors uniquely as
+<M>g = (f, 1_H) \cdot (1, \pi)</M> with <M>(f, 1_H) \in B</M> and <M>(1, \pi) \in T</M>.
+Accordingly, we call <M>f</M> the <E>base component</E> and <M>\pi</M> the <E>top component</E> of <M>g</M>. <P/>
 
 We can naturally identify a map <M>f \in K^m</M> with a tuple <M>(g_1, \ldots, g_m)</M>,
 where each <M>g_i \in K</M> is the image of <M>i \in \{1, \ldots, m\}</M> under <M>f</M>.
+We call <M>g_i</M> the <E><M>i</M>-th base component</E> of <M>g</M>:
+it is the <M>i</M>-th entry of the base component <M>f</M>,
+just as <M>v_i</M> is the <M>i</M>-th component of a vector <M>v = (v_1, \ldots, v_n)</M>.
 This yields a second useful notation for elements in <M>G</M> by writing
-<M>g = (g_1, \ldots, g_m; \pi)</M>.
-Note that we use a semicolon to seperate the base component from the top component.
-Further we call the element <M>g_i</M> the <E><M>i</M>-th base component</E> of <M>g</M>. <P/>
-
-Analogously, the subgroup <M>B = K^m \times \langle 1_H \rangle \leq G</M> is called the <E>base group</E> of <M>G</M>
-and the subgroup <M>T = \langle 1_K \rangle^m \times H \leq G</M> is called the <E>top group</E> of <M>G</M>. <P/>
+<M>g = (g_1, \ldots, g_m; \pi)</M>,
+where the semicolon separates the base components from the top component. <P/>
 
 With the above notation, the multiplication of two elements
 <Display Mode="M">
