@@ -20,11 +20,42 @@
 
 BindGlobal( "WPE_IN",
 function(g, G)
-    local info, comps, K, H, n, i, l;
+    local info, comps, K, H, n, d, h, i, l;
+
+    # ListWreathProductElement requires <g> to act on the domain of <G>.
+    if IsPermGroup(G) then
+        if LargestMovedPoint(g) > LargestMovedPoint(G) then
+            return false;
+        fi;
+    else
+        d := DimensionOfMatrixGroup(G);
+        if DimensionsMat(g) <> [d, d] then
+            return false;
+        fi;
+    fi;
+
     info := WreathProductInfo(G);
     comps := ComponentsOfWreathProduct(G);
     K := comps[1];
     H := comps[2];
+
+    # ListWreathProductElement does not support permutation wreath products
+    # that were constructed from a homomorphism.
+    if IsBound(info.productType) then
+        if not IsOne(info.alpha) then
+            TryNextMethod();
+        fi;
+    elif IsPermGroup(G) and not info.permimpr then
+        TryNextMethod();
+    fi;
+
+    # ListWreathProductElement mislabels the components
+    # if K or H does not act on an initial segment of the positive integers.
+    if not ForAll([K, H], U -> not IsPermGroup(U) or
+                               LargestMovedPoint(U) = NrMovedPoints(U)) then
+        TryNextMethod();
+    fi;
+
     n := WPE_TopDegree(G);
     # In order to avoid a recursion depth trap, we need to construct
     # all embeddings and the projection before
@@ -53,11 +84,24 @@ function(g, G)
     fi;
     # [*]
     # the actual efficient membership test
+    if IsBound(info.productType) then
+        # ListWreathProductElement raises an error if h is not in H.
+        h := g ^ Projection(G);
+        if h = fail or not h in H then
+            return false;
+        fi;
+    fi;
     l := ListWreathProductElement(G, g);
     if l = fail then
         return false;
     fi;
-    return ForAll([1 .. n], i -> l[i] in K) and l[n + 1] in H;
+    if not (ForAll([1 .. n], i -> l[i] in K) and l[n + 1] in H) then
+        return false;
+    fi;
+    # In product action, ListWreathProductElement only looks at the images of
+    # a few points, so it also returns a list for elements outside of G.
+    return not IsBound(info.productType)
+        or WreathProductElementListNC(G, l) = g;
 end);
 
 InstallMethod( \in, "perm, and perm wreath product", true,[IsPerm, IsPermGroup and HasWreathProductInfo], OVERRIDENICE + 42, WPE_IN);

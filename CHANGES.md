@@ -5,6 +5,8 @@ This file describes changes in the WPE package.
 - Re-enable the efficient membership test `in` for wreath products, now
   without the recursion depth trap
 - Fix the membership test for wreath products with trivial top group
+- Fix wrong answers and errors in the membership test, e.g. for product
+  action or for elements outside the domain of the wreath product
 
 ## 0.8 (2024-10-21)
 

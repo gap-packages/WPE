@@ -105,5 +105,54 @@ true
 gap> TestInParentWreathProduct(G, 20);
 true
 
+# Permutations moving points outside the domain of G
+gap> G := WreathProduct(SymmetricGroup(5), SymmetricGroup(6));;
+gap> (1,100) in G;
+false
+gap> G := WreathProductProductAction(SymmetricGroup(3), SymmetricGroup(2));;
+gap> (9,10) in G;
+false
+
+# Matrices of the wrong dimension
+gap> G := WreathProduct(GL(2,3), SymmetricGroup(3));;
+gap> IdentityMat(4, GF(3)) in G;
+false
+gap> IdentityMat(8, GF(3)) in G;
+false
+
+# K or H not acting on an initial segment of the positive integers
+gap> G := WreathProduct(Group((2,3)), SymmetricGroup(3));;
+gap> TestIn(G, 20);
+true
+gap> (2,3) in G;
+false
+gap> G := WreathProduct(SymmetricGroup(3), Group((2,3)));;
+gap> TestIn(G, 20);
+true
+gap> (1,4) in G;
+false
+
+# Product action, permutations that agree with elements of G on many points
+gap> G := WreathProductProductAction(SymmetricGroup(3), SymmetricGroup(2));;
+gap> ForAny(Combinations([1..9], 2), p -> (p[1],p[2]) in G);
+false
+gap> G := WreathProductProductAction(SymmetricGroup(3), Group((1,2,3)));;
+gap> ForAny(Combinations([1..27], 2), p -> (p[1],p[2]) in G);
+false
+
+# Wreath product constructed from a homomorphism
+gap> H := Group((1,2,3,4), (1,3));;
+gap> hom := ActionHomomorphism(H, [[1,3], [2,4]], OnSets, "surjective");;
+gap> G := WreathProduct(SymmetricGroup(3), H, hom);;
+gap> TestIn(G, 20);
+true
+gap> (1,4) in G;
+false
+gap> G := WreathProductProductAction(SymmetricGroup(3), hom);;
+gap> TestIn(G, 20);
+true
+gap> (2,3) in G;
+false
+
 #
 gap> STOP_TEST("testIn.tst");
