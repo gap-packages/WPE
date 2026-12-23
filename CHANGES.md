@@ -1,12 +1,15 @@
 This file describes changes in the WPE package.
 
-## Unreleased
+## 0.9 (2026-12-23)
 
 - Re-enable the efficient membership test `in` for wreath products, now
   without the recursion depth trap
 - Fix the membership test for wreath products with trivial top group
 - Fix wrong answers and errors in the membership test, e.g. for product
   action or for elements outside the domain of the wreath product
+- Explain the term "base component" in the manual, and fix various mistakes
+  in it
+- The GAP Team now maintains the package
 
 ## 0.8 (2024-10-21)
 
