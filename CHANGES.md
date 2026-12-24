@@ -7,6 +7,12 @@ This file describes changes in the WPE package.
 - Fix the membership test for wreath products with trivial top group
 - Fix wrong answers and errors in the membership test, e.g. for product
   action or for elements outside the domain of the wreath product
+- Fix wrong results and errors of `ConjugacyClasses`, `Centraliser` and
+  `RepresentativeAction` for wreath products in product action, those
+  constructed from a homomorphism, and those whose components do not act on
+  an initial segment of the positive integers. In these cases, GAP's own
+  methods are used if necessary, and `IsomorphismWreathProduct` raises an
+  error instead of returning a wrong map
 - Explain the term "base component" in the manual, and fix various mistakes
   in it
 - The GAP Team now maintains the package

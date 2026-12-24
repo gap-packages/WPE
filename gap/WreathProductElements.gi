@@ -18,6 +18,80 @@
 #############################################################################
 
 
+# Whether ListWreathProductElement returns the correct components for the
+# elements of <G>. GAP 4.17 and older have bugs if K or H does not act on an
+# initial segment of the positive integers.
+BindGlobal( "WPE_IsDecomposable",
+function(G)
+    local info, comps, i, k, l;
+
+    info := WreathProductInfo(G);
+    if IsBound(info.WPE_IsDecomposable) then
+        return info.WPE_IsDecomposable;
+    fi;
+    info.WPE_IsDecomposable := false;
+
+    # G was constructed from a homomorphism
+    if IsBound(info.alpha) and not IsOne(info.alpha) then
+        return false;
+    fi;
+    if IsPermGroup(G) and not IsBound(info.productType)
+                      and not info.permimpr then
+        return false;
+    fi;
+
+    # Our algorithms also need this
+    comps := ComponentsOfWreathProduct(G);
+    if not IsPermGroup(comps[2])
+        or LargestMovedPoint(comps[2]) <> NrMovedPoints(comps[2]) then
+        return false;
+    fi;
+
+    if IsPermGroup(G) then
+        # In imprimitive action, the bug only affects such components
+        i := 1;
+        if not IsBound(info.productType) then
+            i := PositionProperty(info.perms, p -> not IsOne(p ^ 2));
+        fi;
+        if i <> fail then
+            for k in GeneratorsOfGroup(comps[1]) do
+                l := ListWreathProductElement(G, k ^ Embedding(G, i));
+                if l = fail or l[i] <> k then
+                    return false;
+                fi;
+            od;
+        fi;
+    fi;
+
+    info.WPE_IsDecomposable := true;
+    return true;
+end);
+
+# Whether the components returned by ListWreathProductElement for elements
+# of <G> can be used as elements of the generic wreath product.
+#
+# In GAP 4.17 and older, this fails in product action, since the top group
+# permutes the base components in reverse order.
+BindGlobal( "WPE_IsSupported",
+function(G)
+    local info, comps, n, k;
+
+    info := WreathProductInfo(G);
+    if not IsBound(info.WPE_IsSupported) then
+        comps := ComponentsOfWreathProduct(G);
+        info.WPE_IsSupported := WPE_IsDecomposable(G);
+        if info.WPE_IsSupported and IsBound(info.productType) then
+            n := WPE_TopDegree(G);
+            k := First(GeneratorsOfGroup(comps[1]), x -> not IsOne(x));
+            info.WPE_IsSupported := k <> fail and
+                ForAll(GeneratorsOfGroup(comps[2]), h -> ForAll([1 .. n], i ->
+                    (k ^ Embedding(G, i)) ^ (h ^ Embedding(G, n + 1))
+                    = k ^ Embedding(G, i ^ h)));
+        fi;
+    fi;
+    return info.WPE_IsSupported;
+end);
+
 BindGlobal( "WPE_IN",
 function(g, G)
     local info, comps, K, H, n, d, h, i, l;
@@ -38,23 +112,6 @@ function(g, G)
     comps := ComponentsOfWreathProduct(G);
     K := comps[1];
     H := comps[2];
-
-    # ListWreathProductElement does not support permutation wreath products
-    # that were constructed from a homomorphism.
-    if IsBound(info.productType) then
-        if not IsOne(info.alpha) then
-            TryNextMethod();
-        fi;
-    elif IsPermGroup(G) and not info.permimpr then
-        TryNextMethod();
-    fi;
-
-    # ListWreathProductElement mislabels the components
-    # if K or H does not act on an initial segment of the positive integers.
-    if not ForAll([K, H], U -> not IsPermGroup(U) or
-                               LargestMovedPoint(U) = NrMovedPoints(U)) then
-        TryNextMethod();
-    fi;
 
     n := WPE_TopDegree(G);
     # In order to avoid a recursion depth trap, we need to construct
@@ -83,6 +140,10 @@ function(g, G)
         fi;
     fi;
     # [*]
+    if not WPE_IsDecomposable(G) then
+        TryNextMethod();
+    fi;
+
     # the actual efficient membership test
     if IsBound(info.productType) then
         # ListWreathProductElement raises an error if h is not in H.
@@ -142,6 +203,10 @@ function(G)
     grps := ComponentsOfWreathProduct(G);
     if not IsPermGroup(grps[2]) then
         ErrorNoReturn("Top group of <G> must be a permutation group");
+    fi;
+    if not WPE_IsSupported(G) then
+        ErrorNoReturn("the representation of the wreath product <G> ",
+                      "is not supported");
     fi;
     W := WPE_GenericWreathProduct(grps[1], grps[2]);
     iso := GroupHomomorphismByFunction(G, W,

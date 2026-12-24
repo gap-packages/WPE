@@ -31,6 +31,9 @@ InstallMethod( ConjugacyClasses, "for wreath product", true,
                [HasWreathProductInfo], OVERRIDENICE + 4200,
 function(G)
 local iso;
+    if not WPE_IsSupported(G) then
+        TryNextMethod();
+    fi;
     # TODO: remove this hack
     # Ugly Hack: Multiplications in Generic Wreath Product
     # are faster than in Matrix Wreath Product
@@ -50,7 +53,7 @@ InstallOtherMethod( RepresentativeActionOp, "for wreath product", true,
                [HasWreathProductInfo, IsObject, IsObject, IsFunction], OVERRIDENICE + 4200,
 function(G, g, h, act)
 local x, y;
-    if act <> OnPoints then
+    if act <> OnPoints or not WPE_IsSupported(G) then
         TryNextMethod();
     fi;
 
@@ -96,6 +99,10 @@ InstallMethod( CentralizerOp, "for wreath product", IsCollsElms,
             [ HasWreathProductInfo, IsObject ], OVERRIDENICE + 4200,
 function( G, g )
     local x;
+
+    if not WPE_IsSupported(G) then
+        TryNextMethod();
+    fi;
 
     # Check if g is an element in the same representation as the group G
     if IsPermGroup(G) then
